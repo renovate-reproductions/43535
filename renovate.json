@@ -1,0 +1,19 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "prConcurrentLimit": 0,
+  "prHourlyLimit": 0,
+  "dependencyDashboard": true,
+  "customManagers": [
+    {
+      "customType": "jsonata",
+      "fileFormat": "json",
+      "managerFilePatterns": ["/^app\\.json$/"],
+      "matchStrings": [
+        "dependencies.{\"depName\": publisher & '/' & name, \"packageName\": name, \"currentValue\": version}"
+      ],
+      "datasourceTemplate": "nuget",
+      "versioningTemplate": "nuget",
+      "autoReplaceStringTemplate": "{{replace \"^(\\\\d+\\\\.\\\\d+\\\\.\\\\d+)$\" \"$1.0\" newValue}}"
+    }
+  ]
+}
