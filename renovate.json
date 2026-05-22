@@ -12,7 +12,7 @@
         "dependencies.{\"depName\": publisher & '/' & name, \"packageName\": name, \"currentValue\": version}"
       ],
       "datasourceTemplate": "nuget",
-      "versioningTemplate": "nuget",
+      "versioningTemplate": "loose",
       "autoReplaceStringTemplate": "{{replace \"^(\\\\d+\\\\.\\\\d+\\\\.\\\\d+)$\" \"$1.0\" newValue}}"
     }
   ]
